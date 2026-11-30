@@ -1,0 +1,15 @@
+[package]
+name = "advent-of-code-2026"
+version = "0.1.0"
+edition = "2024"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[dependencies]
+itertools = { version = "0.15.0", features = [] }
+text_io = "0.1.13"
+reqwest = { version = "0.13.5", features = ["blocking", "cookies"] }
+regex = "1.12.2"
+scraper = "0.29.0"
+cached = "4.2.0"
+#rayon = "1.12.0"

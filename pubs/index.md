@@ -1,9 +1,9 @@
 ---
-header: Jeff's Advent of Code 2025
-title: 'Solutions List | Advent of Code 2025 | Jeff Horton'
+header: Jeff's Advent of Code 2026
+title: 'Solutions List | Advent of Code 2026 | Jeff Horton'
 description: |
-  I'm attempting Advent of Code 2025 in Rust. This page links to my solutions and write-ups for each day's 
-  puzzle.
+  I'm attempting Advent of Code 2026 in Rust. This page links to my solutions and write-ups for 
+  each day's puzzle.
 ---
 
 [Advent of Code](https://adventofcode.com/2026) is a yearly challenge with one coding puzzle a 

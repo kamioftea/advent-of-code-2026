@@ -14,8 +14,8 @@ async function buildDay(file, day, posts) {
     const links = {
         Puzzle: puzzleURL,
         ...(injectWriteUpUrl(day, posts)),
-        Documentation: `/advent_of_code_2025/day_${day}/index.html`,
-        Source: `https://github.com/kamioftea/advent-of-code-2025/blob/main/src/day_${day}.rs`
+        Documentation: `/advent_of_code_2026/day_${day}/index.html`,
+        Source: `https://github.com/kamioftea/advent-of-code-2026/blob/main/src/day_${day}.rs`
     }
 
     return {day, title, links};
@@ -48,7 +48,7 @@ export default function () {
         title: data => data.title ||
             [
                 data.header,
-                'Advent of Code 2025',
+                'Advent of Code 2026',
                 'Jeff Horton'
             ].join(' | '),
         description: data => {
@@ -56,7 +56,7 @@ export default function () {
                 return data.description
             }
             if(data.day && data.header) {
-                return `A walkthrough of my solution for Advent of Code 2025 - ${data.header}`
+                return `A walkthrough of my solution for Advent of Code 2026 - ${data.header}`
             }
         }
     }

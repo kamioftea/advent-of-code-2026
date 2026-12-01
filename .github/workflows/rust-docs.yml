@@ -32,7 +32,7 @@ jobs:
 
       - name: Build Blog
         env:
-          PATH_PREFIX: /advent-of-code-2025
+          PATH_PREFIX: /advent-of-code-2026
         run: |
           cd pubs
           npm ci --ignore-scripts

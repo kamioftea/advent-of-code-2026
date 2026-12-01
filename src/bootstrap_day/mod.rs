@@ -27,7 +27,7 @@ pub fn bootstrap_day(day: u8) -> Result<(), BootstrapError> {
         .cookie_provider(Arc::new(jar))
         .build()?;
 
-    let input_target = format!("https://www.adventofcode.com/2025/day/{}/input", day);
+    let input_target = format!("https://www.adventofcode.com/2026/day/{}/input", day);
     let input_file_contents = client.get(input_target).send()?.text()?;
 
     let output_filename = format!("res/day-{}-input.txt", day);
@@ -36,7 +36,7 @@ pub fn bootstrap_day(day: u8) -> Result<(), BootstrapError> {
 
     println!("Puzzle input saved to {}", output_filename);
 
-    let puzzle_target = format!("https://www.adventofcode.com/2025/day/{}", day);
+    let puzzle_target = format!("https://www.adventofcode.com/2026/day/{}", day);
     let input_file_contents = client.get(puzzle_target).send()?.text()?;
 
     let html = Html::parse_document(input_file_contents.as_str());
@@ -60,7 +60,7 @@ pub fn bootstrap_day(day: u8) -> Result<(), BootstrapError> {
 
     let rust_filename = format!("src/day_{}.rs", day);
     let rust_contents = format!("\
-//! This is my solution for [Advent of Code - Day {day}: _{title}_](https://adventofcode.com/2025/day/{day})
+//! This is my solution for [Advent of Code - Day {day}: _{title}_](https://adventofcode.com/2026/day/{day})
 //!
 //!
 

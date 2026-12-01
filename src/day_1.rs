@@ -14,25 +14,33 @@ pub fn run() {
     
     let ids = parse_input(&_contents);
     
-    println!("The product of the top three ids is {}", part_1(&ids));
+    let (part_1, part_2) = solutions(&ids);
+    
+    println!("The product of the most frequent three ids is {}", part_1);
+    println!("The product of the least frequent three ids is {}", part_2);
 }
 
 fn parse_input(input: &String) -> Vec<usize> {
-    input.lines().flat_map(|id_str| id_str.parse()).collect()
+    input.lines()
+        .flat_map(|id_str| id_str.parse())
+        .collect()
 }
 
-fn find_top_three_ids(ids: &Vec<usize>) -> Vec<usize> {
+fn ids_by_count_desc(ids: &Vec<usize>) -> Vec<usize> {
     ids.into_iter()
         .counts()
         .into_iter()
         .sorted_by(|(_, a), (_, b)| b.cmp(a))
         .map(|(&id, _)| id)
-        .take(3)
         .collect()
 }
 
-fn part_1(ids: &Vec<usize>) -> usize {
-    find_top_three_ids(ids).iter().product()
+fn solutions(ids: &Vec<usize>) -> (usize, usize) {
+    let by_count = ids_by_count_desc(ids);
+    (
+        by_count.iter().take(3).product(),
+        by_count.iter().rev().take(3).product()
+    )
 }
 
 #[cfg(test)]
@@ -58,11 +66,14 @@ mod tests {
 
     #[test]
     fn can_find_top_three_ids() {
-        assert_contains_in_any_order(find_top_three_ids(&sample_ids()), vec![57, 43, 76]);
+        assert_contains_in_any_order(
+            ids_by_count_desc(&sample_ids()).into_iter().take(3).collect::<Vec<usize>>(),
+            vec![57, 43, 76]
+        );
     }
 
     #[test]
     fn can_aggregate_ids() {
-        assert_eq!(part_1(&sample_ids()), 186276);
+        assert_eq!(solutions(&sample_ids()), (186276, 193050));
     }
 }

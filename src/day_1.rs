@@ -1,6 +1,9 @@
 //! This is my solution for [Advent of Code - Day 1: _Dusty Shed_](https://adventofcode.com/2026/day/1)
 //!
-//!
+//! - [`parse_input`] converts the file contents to a list of numbers
+//! - [`solutions`] returns a pair of the solutions to each part. It uses [`ids_by_count_desc`] to sort the ids by 
+//!   commonality, then takes the product of the first three and last three to give the part one and part two 
+//!   solutions respectively.
 
 use itertools::Itertools;
 use std::fs;
@@ -20,12 +23,15 @@ pub fn run() {
     println!("The product of the least frequent three ids is {}", part_2);
 }
 
+/// Parse the puzzle input as a list of numbers, one per line
 fn parse_input(input: &String) -> Vec<usize> {
     input.lines()
         .flat_map(|id_str| id_str.parse())
         .collect()
 }
 
+
+/// Sorts the ids by their counts
 fn ids_by_count_desc(ids: &Vec<usize>) -> Vec<usize> {
     ids.into_iter()
         .counts()
@@ -35,6 +41,8 @@ fn ids_by_count_desc(ids: &Vec<usize>) -> Vec<usize> {
         .collect()
 }
 
+/// The solution to part one and part two use the same sorted list. So this uses [`ids_by_count_desc`] to do the 
+/// sorting once, and then caclulates the solution to each part, returning them as a tuple: `(part_1, part_2)`.
 fn solutions(ids: &Vec<usize>) -> (usize, usize) {
     let by_count = ids_by_count_desc(ids);
     (

@@ -4,7 +4,7 @@ tags: [post]
 header: 'Day 1: Dusty Shed'
 ---
 
-Today's puzzle was a relatively simple day one introduction, find the most common three ids in a 
+Today's puzzle was a gentle day one introduction, find the most common three ids in a 
 list and multiply them together. I'm glad it was simple because I was feeling the (nearly) year 
 since I last wrote any Rust, and brushing off the cobwebs on my usual write-up setup.
 
@@ -54,9 +54,8 @@ Which passes.
 
 ## Part 1
 
-Again a test falls quite simply out of the example data. I have a helper from previous years 
-that ignores the ordering when testing collection entries, so as the order doesn't matter I'll 
-use that.
+Again a test falls out of the example data. I have a helper from previous years that ignores the
+ordering when testing collection entries, so as the order doesn't matter I'll use that.
 
 ```rust
 #[test]

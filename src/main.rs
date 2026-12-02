@@ -6,6 +6,7 @@ extern crate text_io;
 mod bootstrap_day;
 mod helpers;
 mod day_1;
+mod day_2;
 
 use bootstrap_day::bootstrap_day;
 use std::io::{self, Write};
@@ -18,6 +19,7 @@ fn main() {
     let day: u8 = read!();
     let days: Vec<Box<dyn Fn() -> ()>> = vec![
         Box::new(|| day_1::run()),
+        Box::new(|| day_2::run()),
     ];
 
     let start = Instant::now();

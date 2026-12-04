@@ -1,19 +1,27 @@
 //! This is my solution for [Advent of Code - Day 3: _Foggy Forest_](https://adventofcode.com/2026/day/3)
 //!
+//! The solution is encapsulated in the [`Forest`] `struct`.
 //!
+//! - [`Forest::from`] parses the puzzle input into a set of [`Tree`]s.
+//! - [`Forest::count_squares`] solves both parts taking a flag to indicate whether part 2's rotated squares should
+//!   be included in the count.
 
 use itertools::Itertools;
 use std::collections::HashSet;
 use std::fs;
 
+/// Holds the coordinates of a tree as (x, y)
 type Tree = (isize, isize);
 
+/// Represents a forest of trees as a `HashSet` of their coordinates
 #[derive(Eq, PartialEq, Debug)]
 struct Forest {
     trees: HashSet<Tree>,
 }
 
 impl From<&String> for Forest {
+    /// Parses the puzzle input as a [`Forest`]. Expects the grid to be laid out as ascii art, with each tree being
+    /// represented by a `#`.
     fn from(value: &String) -> Self {
         let trees = value
             .lines()
@@ -31,33 +39,31 @@ impl From<&String> for Forest {
 }
 
 impl Forest {
+    /// The solution to parts 1 and 2, `include_rotations` should be `true` for part 2.
+    ///
+    /// It takes each pair of trees,
+    /// - extrudes the two squares that they could be the side of,
+    /// - filters the squares to those that have trees at all four corners
+    /// - normalises the squares by sorting the vertices
+    /// - counts the unique squares
     fn count_squares(&self, include_rotations: bool) -> usize {
         self.trees
             .iter()
             .array_combinations()
+            .filter(|[(x1, _), (x2, _)]| include_rotations || x1 == x2)
             .flat_map(|[&(x1, y1), &(x2, y2)]| {
-                if x1 != x2 && !include_rotations {
-                    return Vec::new();
-                }
-
                 let dx = x2 - x1;
                 let dy = y2 - y1;
 
-                let squares: Vec<Vec<Tree>> = vec![
-                    vec![(x1, y1), (x2, y2), (x1 - dy, y1 + dx), (x2 - dy, y2 + dx)]
-                        .into_iter()
-                        .sorted()
-                        .collect(),
-                    vec![(x1, y1), (x2, y2), (x1 + dy, y1 - dx), (x2 + dy, y2 - dx)]
-                        .into_iter()
-                        .sorted()
-                        .collect(),
-                ];
-
-                squares
-                    .into_iter()
-                    .filter(|square| square.iter().all(|tree| self.trees.contains(tree)))
-                    .collect()
+                [
+                    [(x1, y1), (x2, y2), (x1 - dy, y1 + dx), (x2 - dy, y2 + dx)],
+                    [(x1, y1), (x2, y2), (x1 + dy, y1 - dx), (x2 + dy, y2 - dx)],
+                ]
+            })
+            .filter(|square| square.iter().all(|tree| self.trees.contains(tree)))
+            .map(|mut square| {
+                square.sort_unstable();
+                square
             })
             .unique()
             .count()
@@ -88,7 +94,7 @@ pub fn run() {
 mod tests {
     use crate::day_3::*;
     use crate::helpers::test::assert_contains_in_any_order;
-    
+
     fn one_square_inputs() -> Vec<String> {
         vec![
             "\
@@ -181,7 +187,7 @@ mod tests {
         );
 
         assert_eq!(rotated_clockwise.count_squares(true), 1);
-        
+
         let rotated_anticlockwise = Forest::from(
             &"\
 ...#.
@@ -205,25 +211,31 @@ mod tests {
         );
 
         assert_eq!(grid.count_squares(true), 6);
-        
-        let scatter = Forest::from(&"\
+
+        let scatter = Forest::from(
+            &"\
 #.###
 .##.#
 ##.##
 .#.#.
-.##.#".to_string());
-        
+.##.#"
+                .to_string(),
+        );
+
         assert_eq!(scatter.count_squares(true), 5);
 
-        let full = Forest::from(&"\
+        let full = Forest::from(
+            &"\
 #######
 #######
 #######
 #######
 #######
 #######
-#######".to_string());
-        
+#######"
+                .to_string(),
+        );
+
         assert_eq!(full.count_squares(true), 196);
     }
 }

@@ -137,8 +137,8 @@ works with the existing code due to the mod 6 maths.
 ```diff
   fn position(colour: &char) -> Option<usize> {
       match colour {
--          'r' => Some(0),
-+          'r' => Some(6),
+-         'r' => Some(0),
++         'r' => Some(6),
           'o' => Some(1),
           'y' => Some(2),
           'g' => Some(3),

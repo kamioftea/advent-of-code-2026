@@ -8,8 +8,8 @@ The dreaded grid puzzle. In this case finding squares where each corner is a tre
 
 ## Parse input
 
-From previous year's experience I usually represent these as a `HashSet` of coordinates. However, 
-in this one I care about trees that are on the same row, forming the top edge of a square. Hence,
+From previous year's experience I usually represent these as a `HashSet` of coordinates. In this 
+puzzle I care about trees that are on the same row, forming the top edge of a square. Hence,
 I'm going to start with a `Vec` of rows, each row being a `Vec` of the x-coordinates on that row 
 that contain a tree.
 
